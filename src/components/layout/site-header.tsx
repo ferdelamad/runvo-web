@@ -70,12 +70,12 @@ export function SiteHeader({ dict }: { dict: Dictionary }) {
         "sticky top-0 z-[60] transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)]",
         hidden ? "-translate-y-[105%]" : "translate-y-0",
         lifted
-          ? "bg-cream-100/[0.86] backdrop-blur-[12px]"
-          : "bg-cream-100/0 backdrop-blur-0",
-        lifted && !hidden && "shadow-[0_1px_2px_rgba(46,43,37,0.14)]",
+          ? "bg-paper/[0.86] backdrop-blur-[12px]"
+          : "bg-paper/0 backdrop-blur-0",
+        lifted && !hidden && "shadow-[0_1px_0_rgba(46,43,37,0.08)]",
       )}
     >
-      <div className="mx-auto flex max-w-[1180px] items-center gap-4 px-5 py-[18px] sm:gap-7 sm:px-8">
+      <div className="mx-auto flex max-w-[1180px] items-center gap-4 px-5 py-3.5 sm:gap-7 sm:px-8 sm:py-[18px]">
         <a href="#top" className="text-ink-950 shrink-0">
           <Wordmark />
         </a>
@@ -83,7 +83,7 @@ export function SiteHeader({ dict }: { dict: Dictionary }) {
         <nav
           aria-label={dict.common.navLabel}
           className={cn(
-            "ml-3 hidden items-center gap-[26px] text-[15.5px] font-medium transition-[opacity,width] duration-300 lg:flex",
+            "ml-3 hidden items-center gap-[26px] text-[15px] font-medium transition-[opacity,width] duration-300 lg:flex",
             lifted && "pointer-events-none w-0 overflow-hidden opacity-0",
           )}
         >
@@ -91,7 +91,7 @@ export function SiteHeader({ dict }: { dict: Dictionary }) {
             <a
               key={link.href}
               href={link.href}
-              className="text-ink-800 whitespace-nowrap hover:text-clay-700"
+              className="text-ink-700 hover:text-ink-950 whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -107,7 +107,7 @@ export function SiteHeader({ dict }: { dict: Dictionary }) {
 
           {/* One button with a swapping label: passing `hidden` to ButtonLink
               can't win over its own `inline-flex`, since cn() only joins. */}
-          <ButtonLink href="#waitlist" size="sm">
+          <ButtonLink href="#waitlist" size="sm" variant="ink">
             <span className="sm:hidden">{dict.common.joinShort}</span>
             <span className="hidden sm:inline">{dict.common.join}</span>
           </ButtonLink>
@@ -118,7 +118,7 @@ export function SiteHeader({ dict }: { dict: Dictionary }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={dict.common.menuLabel}
-            className="border-cream-400 bg-cream-300 hover:bg-cream-400 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors lg:hidden"
+            className="border-cream-400 hover:bg-cream-100 flex h-9 w-9 shrink-0 bg-white cursor-pointer items-center justify-center rounded-full border transition-colors lg:hidden"
           >
             <span aria-hidden className="relative block h-[9px] w-[15px]">
               {/* Both bars stay pinned to the box and animate on transform
@@ -144,14 +144,14 @@ export function SiteHeader({ dict }: { dict: Dictionary }) {
         <nav
           id="mobile-nav"
           aria-label={dict.common.navLabel}
-          className="border-cream-400 bg-cream-100/95 backdrop-blur-[12px] border-t px-5 pb-4 lg:hidden"
+          className="border-cream-300 bg-paper/95 backdrop-blur-[12px] border-t px-5 pb-4 lg:hidden"
         >
           {dict.navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="text-ink-800 hover:text-clay-700 block py-3 text-[17px] font-medium"
+              className="text-ink-800 hover:text-ink-950 block py-3 text-[17px] font-medium"
             >
               {link.label}
             </a>
@@ -180,7 +180,7 @@ function LanguageToggle({ dict }: { dict: Dictionary }) {
     <div
       role="group"
       aria-label={dict.common.languageLabel}
-      className="border-cream-400 bg-cream-300 flex items-center gap-0.5 rounded-full border p-[3px]"
+      className="border-cream-400 flex items-center gap-0.5 rounded-full border bg-white p-[3px]"
     >
       {locales.map((locale) => {
         const current = locale === dict.locale;
@@ -194,10 +194,10 @@ function LanguageToggle({ dict }: { dict: Dictionary }) {
             aria-current={current ? "true" : undefined}
             aria-label={localeMeta[locale].name}
             className={cn(
-              "rounded-full px-[13px] py-1.5 text-[13px] font-bold tracking-[0.04em] transition-colors",
+              "rounded-full px-[11px] py-1 text-[12.5px] font-semibold tracking-[0.04em] transition-colors",
               current
-                ? "bg-clay-500 text-clay-50"
-                : "text-ink-700 hover:bg-cream-400 bg-transparent",
+                ? "bg-ink-950 text-cream-50"
+                : "text-ink-700 hover:bg-cream-100 bg-transparent",
             )}
           >
             {localeMeta[locale].label}

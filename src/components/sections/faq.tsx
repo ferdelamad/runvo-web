@@ -19,11 +19,11 @@ export function Faq({ dict }: { dict: Dictionary }) {
           {faq.items.map((item, index) => (
             <Reveal key={item.q} delay={index * 50}>
               <details className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] font-semibold text-pretty sm:text-[20px] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[17px] font-medium tracking-[-0.01em] text-pretty sm:text-[19px] [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <span
                     aria-hidden
-                    className="border-cream-500 text-ink-700 group-hover:border-clay-700 group-hover:text-clay-700 flex h-8 w-8 flex-none items-center justify-center rounded-full border-[1.5px] text-lg leading-none transition-[transform,border-color,color] duration-300 group-open:rotate-45"
+                    className="border-cream-400 text-ink-700 group-hover:border-ink-950 group-hover:text-ink-950 flex h-8 w-8 flex-none items-center justify-center rounded-full border bg-white text-lg leading-none transition-[transform,border-color,color] duration-300 group-open:rotate-45"
                   >
                     +
                   </span>

@@ -73,6 +73,16 @@ export function NudgeDemo({ header, link, steps }: NudgeDemoProps) {
           const [before, after = ""] = step.body.split("{link}");
           const linked = step.body.includes("{link}");
 
+          if (step.from === "owner") {
+            return (
+              <Card key={index} visible={index < shown} owner>
+                <div className="bg-clay-500 rounded-[18px_18px_6px_18px] px-3.5 py-[11px] text-[14.5px] leading-[1.42] text-white">
+                  {step.body}
+                </div>
+              </Card>
+            );
+          }
+
           return (
             <Card key={index} visible={index < shown}>
               <div className={bubble}>
@@ -119,11 +129,23 @@ export function NudgeDemo({ header, link, steps }: NudgeDemoProps) {
  * A bubble plus its attached buttons, popped in when playback reaches it. It
  * stays in the DOM while hidden so the no-JS stylesheet can show it.
  */
-function Card({ visible, children }: { visible: boolean; children: ReactNode }) {
+function Card({
+  visible,
+  owner = false,
+  children,
+}: {
+  visible: boolean;
+  /** The owner's own message, on the right. */
+  owner?: boolean;
+  children: ReactNode;
+}) {
   return (
     <motion.div
       hidden={!visible}
-      className="rv-js flex max-w-[94%] flex-none flex-col gap-1"
+      className={cn(
+        "rv-js flex flex-none flex-col gap-1",
+        owner ? "max-w-[80%] self-end" : "max-w-[94%]",
+      )}
       initial={false}
       animate={visible ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 10, scale: 0.98 }}
       transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}

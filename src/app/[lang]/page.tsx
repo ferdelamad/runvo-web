@@ -2,13 +2,13 @@ import { notFound } from "next/navigation";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { Facts } from "@/components/sections/facts";
 import { Faq } from "@/components/sections/faq";
+import { Features } from "@/components/sections/features";
 import { Hero } from "@/components/sections/hero";
-import { Lifecycle } from "@/components/sections/lifecycle";
 import { Pricing } from "@/components/sections/pricing";
 import { Problem } from "@/components/sections/problem";
-import { Scenes } from "@/components/sections/scenes";
-import { Stats } from "@/components/sections/stats";
+import { Roles } from "@/components/sections/roles";
 import { Trust } from "@/components/sections/trust";
 import { Waitlist } from "@/components/sections/waitlist";
 import type { Dictionary } from "@/lib/dictionary";
@@ -36,10 +36,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <main>
         <Hero dict={dict} />
         <Problem dict={dict} />
-        <Stats dict={dict} />
-        <Lifecycle dict={dict} />
-        <Scenes dict={dict} />
+        <Features dict={dict} />
+        <Roles dict={dict} />
         <Trust dict={dict} />
+        <Facts dict={dict} />
         <Pricing dict={dict} />
         <Faq dict={dict} />
         <Waitlist dict={dict} />

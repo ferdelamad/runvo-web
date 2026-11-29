@@ -80,12 +80,8 @@ export function WordReveal({ as = "h2", text, className, id }: WordRevealProps) 
 /** Small-caps label above a heading. */
 export function Eyebrow({ className, children }: { className?: string; children: string }) {
   return (
-    <p
-      className={cn(
-        "m-0 mb-4 text-[12.5px] font-extrabold tracking-[0.12em] uppercase",
-        className,
-      )}
-    >
+    <p className={cn("m-0 mb-4 flex items-center gap-2 text-[14px] font-medium", className)}>
+      <span aria-hidden className="block h-2 w-2 rounded-full bg-current" />
       {children}
     </p>
   );

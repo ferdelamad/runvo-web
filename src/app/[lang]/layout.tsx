@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Figtree } from "next/font/google";
+import { Caprasimo, Geist } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { getDictionary } from "@/lib/dictionary";
@@ -7,12 +7,13 @@ import { isLocale, localeHref, localeMeta, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import "../globals.css";
 
-const figtree = Figtree({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-figtree",
+  variable: "--font-geist",
   display: "swap",
 });
 
+/** Only the wordmark uses it, so it is the logo rather than a type choice. */
 const caprasimo = Caprasimo({
   subsets: ["latin"],
   weight: "400",
@@ -73,7 +74,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f5ead8",
+  themeColor: "#fcf9f4",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -81,7 +82,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={`${figtree.variable} ${caprasimo.variable} antialiased`}>
+    <html lang={lang} className={`${geist.variable} ${caprasimo.variable} antialiased`}>
       <head>
         {/*
           Scroll reveals, chat playback and Motion elements all hide their
@@ -91,7 +92,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           playback, `.rv-motion` anything Motion has left dim.
         */}
         <noscript>
-          <style>{`.rv-reveal,.rv-lift,.rv-js,.rv-motion{opacity:1!important;transform:none!important}.rv-js[hidden]{display:flex!important}`}</style>
+          <style>{`.rv-reveal,.rv-js,.rv-motion{opacity:1!important;transform:none!important}.rv-js[hidden]{display:flex!important}.rv-jsb[hidden]{display:block!important}`}</style>
         </noscript>
       </head>
       <body>{children}</body>

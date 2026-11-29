@@ -6,12 +6,14 @@ import type { Dictionary } from "@/lib/dictionary";
  * 1. Nothing here is gendered at the reader. Spanish leaks assumptions through
  *    its articles and adjectives, so the copy leans on verbs and neutral nouns
  *    ("tienes las manos ocupadas", "quienes", "atiendes") rather than any
- *    -o/-a ending that would guess who is reading.
+ *    -o/-a ending that would guess who is reading. The Telegram demos quote
+ *    the bot's real output, which says "clienta", and stay as it says it.
  * 2. Role names stay in English. "Front Desk", "Assistant" and "Marketer" are
  *    product names, the way the founder already says them out loud.
  *
- * The owner in every demo is Yaz, and her studio is fictional. The 555 number
- * is the one phone number that can't be real.
+ * The owner in every demo is Yaz, and her studio is fictional. Same product
+ * facts as the English file: WhatsApp only, Square deposit links, the intro
+ * voice note, no reminders.
  */
 export const es: Dictionary = {
   locale: "es",
@@ -19,12 +21,13 @@ export const es: Dictionary = {
   meta: {
     tagline: "Runvo pone el personal en negocios de una sola persona.",
     description:
-      "El Front Desk, el Assistant y el Marketer que nunca pudiste contratar. Runvo contesta WhatsApp, Instagram y mensajes en español o inglés, agenda en tu calendario y te pasa el resto — en segundos.",
+      "La recepción y el asistente que nunca pudiste contratar. Runvo contesta tu WhatsApp en español o inglés, agenda en Square, cobra el depósito y te pasa el resto.",
     keywords: [
       "recepción con IA",
       "citas por WhatsApp",
       "agenda para salón de belleza",
       "recepción bilingüe",
+      "depósito Square citas",
       "negocio de una persona",
     ],
   },
@@ -41,142 +44,188 @@ export const es: Dictionary = {
 
   navLinks: [
     { href: "#how", label: "Cómo funciona" },
-    { href: "#roles", label: "Qué hace" },
+    { href: "#roles", label: "Roles" },
     { href: "#trust", label: "Confianza" },
     { href: "#pricing", label: "Precios" },
     { href: "#faq", label: "Preguntas" },
   ],
 
   hero: {
-    badge: "Dando de alta a los primeros negocios",
-    titleLines: ["Runvo pone el personal", "en negocios de una sola persona."],
-    lede: "El Front Desk, el Assistant y el Marketer que nunca pudiste contratar. Empieza con uno. Suma los demás cuando estés listo para más.",
+    badge: "Ya en WhatsApp · dando de alta a los primeros estudios",
+    titleLead: "Conoce a tu",
+    titleRest: "front desk.",
+    lede: "Runvo contesta tus mensajes en español o inglés, agenda en tu app de citas y cobra el depósito, mientras tus manos siguen en tu cita.",
     ctaPrimary: "Únete a la lista",
-    ctaSecondary: "Mira cómo funciona",
-    proofPoints: ["Contesta en segundos", "Habla español e inglés", "Listo en una semana"],
+    ctaSecondary: "Míralo trabajar",
+    proofPoints: ["Trabaja de día y de noche", "Español e inglés", "Listo en una semana"],
   },
 
   frontDesk: {
+    contact: "Ana R.",
+    initials: "AR",
+    channel: "WhatsApp · 9:02 pm",
+    typing: "escribiendo…",
+    waiting: "Esperando a que Ana termine…",
+    voiceLabel: "La voz de Yaz, grabada una vez",
     thread: [
-      { side: "in", text: "Hola! Tienes espacio mañana para lash fill?" },
+      { side: "in", text: "Hola! Tienes algo mañana para lash fill?" },
+      { side: "in", text: "después de las 3 si se puede 🙏" },
       {
         side: "out",
-        text: "¡Hola Ana! Sí — mañana tengo 11:00 am o 4:30 pm. El fill son $65 y toma una hora.",
+        voice: "0:12",
+        text: "“¡Hola, soy Yaz! Estoy con una clienta, así que mi asistente virtual te ayuda a agendar.”",
+      },
+      {
+        side: "out",
+        text: "Mañana después de las 3 tengo 3:30 o 4:30 pm. El fill son $65 y toma como una hora. ¿Cuál te queda?",
       },
       { side: "in", text: "4:30 porfa" },
       {
         side: "out",
-        text: "Listo — te aparté mañana a las 4:30 pm. Un depósito de $15 aparta el lugar: Zelle al (619) 555-0102 y me contestas “enviado” 🙂",
+        text: "Listo, quedas el jueves a las 4:30 pm ✨ Un depósito de $15 aparta tu lugar y se descuenta de tu servicio:",
+        link: { title: "Pagar depósito de $15 · Yaz Studio", url: "square.link/u/…" },
       },
     ],
-    contact: "Ana R.",
-    initials: "AR",
-    channel: "WhatsApp · 9:02 pm",
-    badge: "FRONT DESK",
-    bookedTitle: "Agendado en tu calendario",
-    bookedDetail: "Jue 4:30 pm · Lash fill · $65 · depósito solicitado",
-    footnote: "Contestó en 4 segundos, a las 9:02 pm. Tu día ya había terminado.",
+    paidTitle: "Depósito pagado · agendado en Square",
+    paidDetail: "Jue 4:30 pm · Lash fill · $65",
+    calendarHeader: "Tu calendario",
+    notices: {
+      header: "Notificaciones",
+      time: "ahora",
+      booked: { title: "📅 Nueva cita", body: "Ana R. · Jue 4:30 pm · Lash fill · $65" },
+      paid: { title: "💳 Depósito pagado", body: "$15 de Ana R. · anotado en la cita" },
+    },
+    footnote: "9:02 pm. Tu día ya había terminado.",
   },
 
   problem: {
     eyebrow: "El problema",
-    title: "No tienes recepción. Tienes un teléfono en silencio.",
-    body: [
-      "Todo negocio que puede pagar una recepción tiene una. La tuya está en silencio, dentro de un cajón, mientras tienes las manos ocupadas.",
-      "Los mensajes se acumulan. WhatsApp. Instagram. Texto. Y todavía te toca contestarlos después de ocho horas de pie, cuando el día ya debería haber terminado.",
-    ],
-    punchline:
-      "Te escribieron a las 9 pm. Contestaste a las 7 am. A las 9:15 pm ya habían agendado en otro lado.",
+    statement: {
+      plain:
+        "Todo negocio que puede pagar una recepción tiene una. La tuya es un teléfono en silencio dentro de un cajón, y quien te escribe a las 9 pm agenda con quien conteste primero. Runvo",
+      accent: " contesta en segundos, en su idioma, con tus precios y tus horas reales,",
+      rest: " y luego agenda la cita y cobra el depósito.",
+    },
     bars: {
       slow: {
-        label: "Hoy, sin recepción",
+        label: "Sin recepción",
         value: "10 hrs",
-        from: "9:00 pm — preguntan",
-        to: "7:00 am — contestas",
+        from: "9:00 pm · preguntan",
+        to: "7:00 am · contestas",
       },
       fast: {
-        label: "Hoy, con Runvo",
-        value: "4 seg",
-        from: "9:00 pm — preguntan",
-        to: "9:00 pm — ya agendaron",
+        label: "Con Runvo",
+        value: "Segundos",
+        from: "9:00 pm · preguntan",
+        to: "9:01 pm · ya agendaron",
       },
     },
     roi: {
-      line: "Contesta a las 9 pm, cuando la alternativa es que tú contestes a las 7 am.",
-      sum: "A $150 la cita, con un solo mensaje que atrape ya pagó el mes.",
+      line: "El mensaje de las 9 pm se vuelve una cita a las 9 pm.",
+      sum: "A $150 la visita, la primera cita que rescata paga el mes.",
     },
   },
 
-  stats: {
-    eyebrow: "Resultados",
-    title: "Hecho para hacer crecer tu negocio",
-    lede: "Números reales de los estudios que usan Runvo.",
-    items: [
-      { value: "15hrs", plus: true, label: "ahorradas cada mes en tareas repetitivas" },
-      {
-        value: "60%",
-        plus: true,
-        label: "de las citas se agendan cuando estás cerrada o con una clienta",
-      },
-      { value: "30%", plus: true, label: "más ingresos en el primer año" },
-    ],
-    footnote:
-      "Con base en los datos y comentarios de nuestras clientas actuales. Se actualiza conforme se suman más estudios.",
-  },
-
-  lifecycle: {
+  features: {
     eyebrow: "Cómo funciona",
-    title: "Una cita no es un solo momento.",
-    stages: [
-      { label: "Descubrimiento" },
-      { label: "Consulta" },
-      { label: "Reserva" },
-      { label: "Confirmación" },
-      { label: "Servicio", isYou: true },
-      { label: "Seguimiento" },
-      { label: "Regreso" },
-    ],
-    youLabel: "TÚ",
-    closer: { yours: "Tú haces una de estas.", runvo: "Runvo hace el resto." },
+    title: "Todo lo que pedirías a tu recepción.",
+    lede: "Agenda como tú lo harías, porque lee tus precios, tus horarios y tu calendario. No un guion.",
+    campaign: {
+      title: "Conoce tus campañas.",
+      body: "¿Tienes un anuncio o una promoción? Quien llega por ahí recibe una conversación hecha alrededor de esa oferta: tu precio, tus fechas y tus palabras, del primer mensaje hasta la cita.",
+      tag: "Llegó por tu anuncio · promoción de noviembre",
+      ask: "Hola! Vi el 20% en lash lifting, todavía aplica?",
+      reply: "¡Sí! El lash lifting queda en $60 en vez de $75 hasta el 30 de nov. ¿Te busco un espacio esta semana?",
+    },
+    voice: {
+      title: "Contesta con tu voz.",
+      body: "Graba una sola vez las respuestas que más importan: tu saludo, tus consejos para la primera cita, tu promoción del momento. Las manda como notas de voz en el momento justo, así te escuchan a ti y no a un bot.",
+      ask: "es mi primera vez con pestañas, cuánto dura?",
+      from: "Yaz",
+      duration: "0:14",
+      caption: "“Un set completo la primera vez toma como dos horas. Ven cómoda, sin rímel, y trae tu playlist.”",
+    },
+    deposit: {
+      title: "Cobra el depósito.",
+      body: "Cada cita lleva su propio link de Square: tarjeta, Apple Pay o Google Pay. Te enteras en cuanto se paga, y un día antes si no se pagó.",
+      message: "Un depósito de $15 aparta tu lugar:",
+      linkTitle: "Pagar $15 · Yaz Studio",
+      url: "square.link/u/…",
+      pending: "Esperando el pago",
+      paid: "Pagado · anotado en la cita",
+      notice: "Ana R. pagó el depósito",
+    },
+    language: {
+      title: "Contesta en su idioma.",
+      body: "Español o inglés, en el que te escribieron. Si cambian a mitad del chat, lo sigue.",
+      label: "Idioma de la conversación",
+      options: ["Español", "English"],
+      threads: [
+        {
+          ask: "Cuánto cuesta el brow lamination?",
+          reply: "El brow lamination es $85 y toma una hora. El sábado tengo 10:00 am o 2:30 pm.",
+        },
+        {
+          ask: "How much is brow lamination?",
+          reply: "Brow lamination is $85 and takes an hour. Saturday I have 10:00 AM or 2:30 PM.",
+        },
+      ],
+    },
+    returning: {
+      title: "Sabe quién ya vino.",
+      body: "A quien ya es de casa no la saluda como a una desconocida, y un chat que ya va a la mitad no empieza de cero.",
+      tag: "Ya vino antes · 6 visitas",
+      ask: "hola! puedo ir la próxima semana?",
+      reply: "¡Hola Marisol! Claro. ¿Tu brow lamination de siempre? El martes tengo 11:00 am o 3:00 pm.",
+    },
+    square: {
+      title: "Agenda directo en tu app de citas.",
+      body: "Solo los espacios que tu app de citas da por libres, nunca fuera de tu horario. Quien es nuevo llega con su correo.",
+      day: "Jueves",
+      newLabel: "Agendado por Runvo",
+      slots: [
+        { time: "11:00", label: "Marisol · Brow lamination" },
+        { time: "1:30", label: "Kim · Lash fill" },
+        { time: "4:30", label: "Ana R. · Lash fill", isNew: true },
+      ],
+    },
   },
 
   roles: {
-    eyebrow: "Qué hace",
-    title: "Contrata al primero. Después al segundo.",
-    lede: "Tres roles, cada uno haciendo su trabajo a la vista.",
+    eyebrow: "El equipo",
+    title: "A cada rol, su trabajo.",
+    lede: "Empieza con el Front Desk. Suma el Assistant cuando quieras uno que trabaje para ti y no para tus clientes.",
     items: [
       {
+        key: "desk",
         name: "Front Desk",
         price: "desde $149/mes",
         status: "available",
-        body: "Contesta WhatsApp, Instagram y mensajes en español o en inglés, en segundos. Da tus precios reales, ofrece tus horas reales, agenda en tu calendario y pide el depósito.",
-        cta: "Apúntame",
+        body: "Habla con tus clientes por WhatsApp. Contesta, agenda y cobra el depósito.",
       },
       {
+        key: "assistant",
         name: "Assistant",
         price: "$99/mes",
         status: "available",
-        body: "Trabaja para ti, no para tus clientes. Escríbele para agendar a alguien o pregúntale cómo viene mañana. Y también te escribe primero: a quién pedirle reseña esta noche, quién dejó de venir y merece un mensaje el lunes.",
-        cta: "Apúntame",
+        body: "Habla contigo por Telegram. Agenda desde un mensaje y te dice a quién pedirle reseña y quién dejó de venir.",
       },
       {
+        key: "marketer",
         name: "Marketer",
         price: null,
         status: "soon",
-        body: "Te mantiene visible mientras tienes las manos ocupadas. Publicaciones, contenido y los recordatorios que traen de vuelta a quienes ya te conocen.",
-        cta: "Avísame",
+        body: "Te mantiene visible mientras tienes las manos ocupadas: publicaciones, contenido y los mensajes que traen de vuelta a quienes ya te conocen.",
       },
     ],
-    badges: { available: "DISPONIBLE YA", soon: "PRÓXIMAMENTE" },
-    integrations: "Funciona con Square. Pronto, más plataformas de agendamiento.",
-    railLabel: "Qué hace Runvo",
-    prev: "Anterior",
-    next: "Siguiente",
+    badges: { available: "Disponible ya", soon: "Próximamente" },
+    tablistLabel: "Qué hace cada rol",
     scenes: [
       {
         role: 0,
+        chip: "Contesta en inglés",
         title: "Contesta en el idioma en que le escriben.",
-        body: "Emily escribió en inglés y le contestó en inglés — con tu precio real y tus horas reales, mientras tú estabas en una cita.",
+        body: "Emily escribió en inglés y le contestó en inglés, con tu precio real y tus horas reales, mientras tú estabas en una cita.",
         demo: {
           kind: "client-chat",
           contact: "Emily K.",
@@ -191,30 +240,38 @@ export const es: Dictionary = {
             { side: "in", text: "yes, saturday if you can" },
             {
               side: "out",
-              text: "Saturday I have 10:00 AM or 2:30 PM — which works better?",
+              text: "Saturday I have 10:00 AM or 2:30 PM. Which works better?",
             },
           ],
         },
       },
       {
         role: 1,
+        chip: "Agenda desde un mensaje",
         title: "Agendado con un mensaje.",
-        body: "Se lo escribes como se lo escribirías a alguien de tu equipo. Pregunta antes de adivinar y nunca agenda fuera de tu horario.",
+        body: "Se lo escribes como a alguien de tu equipo. Te muestra la cita y espera tu Confirmar antes de tocar Square.",
         demo: {
-          kind: "owner-chat",
-          thread: [
-            { side: "out", text: "métele a Ana mañana 4:30, lash fill" },
-            { side: "in", text: "Hecho — jueves 4:30 pm, Ana R., lash fill, $65." },
-            { side: "out", text: "qué tengo mañana" },
+          kind: "nudge",
+          header: "ASSISTANT · NOTIFICACIONES",
+          link: "square.link/u/…",
+          steps: [
+            { from: "owner", body: "métele a Ana mañana 4:30, lash fill" },
             {
-              side: "in",
-              text: "Jueves, 3 citas: Marisol 11:00 brow lamination · Kim 1:30 lash fill · Ana 4:30 lash fill. Directo de Square, así que también sale lo que agendaste por tu cuenta.",
+              title: "📅 Nueva cita",
+              body: "Jue 4:30 pm · Ana R. · Lash fill · $65",
+              buttons: [
+                { label: "✓ Confirmar", tap: true },
+                { label: "Cancelar", muted: true },
+              ],
             },
+            { body: "✅ Agendada en Square. Este es el mensaje del depósito para pegarle a Ana:" },
+            { body: "¡Hola Ana! Quedas el jueves a las 4:30 pm. Un depósito de $15 aparta tu lugar: {link}" },
           ],
         },
       },
       {
         role: 1,
+        chip: "Pide reseñas",
         title: "Pide la reseña. Tú tocas enviar.",
         body: "45 minutos después de cerrar te dice a quién falta pedirle reseña, redacta cada mensaje y te deja el envío a ti. Nunca le pide dos veces a la misma persona.",
         demo: {
@@ -248,17 +305,13 @@ export const es: Dictionary = {
               body: "Hola Valeria, ¡gracias por venir hoy! 🌟 Si te gustó tu cita, nos ayudarías muchísimo con una reseña rápida: {link}\n\nY como agradecimiento por tu confianza, tienes 15% en tu próxima cita con el código VUELVE15. ¡Nos vemos pronto! — Yaz",
               buttons: [{ label: "💬 WhatsApp ↗" }, { label: "📱 SMS ↗" }],
             },
-            {
-              title: "2. Camila Rueda Soto",
-              body: "Hola Camila, ¡gracias por venir hoy! 🌟 Si te gustó tu cita, nos ayudarías muchísimo con una reseña rápida: {link}\n\nY como agradecimiento por tu confianza, tienes 15% en tu próxima cita con el código VUELVE15. ¡Nos vemos pronto! — Yaz",
-              buttons: [{ label: "💬 WhatsApp ↗" }, { label: "📱 SMS ↗" }],
-            },
             { body: "✅ 2 lista(s). Toca WhatsApp o SMS en cada una para enviarla." },
           ],
         },
       },
       {
         role: 1,
+        chip: "Recupera clientes",
         title: "Se da cuenta de quién dejó de venir.",
         body: "Los lunes a las 9 te lista a quienes no han vuelto y no tienen nada agendado, con un mensaje listo para cada quien. No le escribe a nadie que ya tenga cita.",
         demo: {
@@ -293,17 +346,37 @@ export const es: Dictionary = {
       },
       {
         role: 2,
+        chip: "Te mantiene visible",
         title: "Te mantiene visible.",
-        body: "Publicaciones, contenido y los recordatorios que traen de vuelta a quienes ya te conocen — mientras tienes las manos ocupadas.",
+        body: "Publicaciones, contenido y los mensajes que traen de vuelta a quienes ya te conocen. Todavía no existe; únete a la lista y te enteras primero.",
         demo: { kind: "soon" },
       },
     ],
+    integrations: "Funciona con Square. Pronto, más plataformas de agendamiento.",
+    soonNote: "Todavía dormido. Próximamente.",
   },
 
   trust: {
     eyebrow: "Confianza",
     title: "Contesta. No inventa.",
-    body: "Toda IA en internet dice que contesta mensajes. La pregunta que de verdad importa es si te va a dejar mal frente a alguien que lleva tres años viniendo contigo. Esto es exactamente lo que hace y lo que no.",
+    body: "La pregunta no es si una IA contesta mensajes. Es si te va a dejar mal frente a alguien que lleva tres años viniendo contigo.",
+    toggle: { label: "Comparar", guess: "Un bot que adivina", runvo: "Runvo" },
+    guess: {
+      header: "WhatsApp · Ana R.",
+      ask: "Hacen microblading? Cuánto sale?",
+      reply: "¡Sí! El microblading anda entre $300 y $500. ¿Te agendo esta semana? 😊",
+      verdict: "No está en tu menú. No es tu precio. Ahora el problema es tuyo.",
+    },
+    demo: {
+      clientHeader: "WhatsApp · Ana R.",
+      ask: "Hacen microblading? Cuánto sale?",
+      reply: "Déjame confirmarlo con Yaz y te digo en un momento.",
+      ownerHeader: "Notificaciones · tú",
+      handoffTitle: "Te lo pasó a ti",
+      handoffBody:
+        "Ana preguntó por microblading. No está en tu lista de servicios, así que no le di ningún precio.",
+      muted: "En silencio en el chat de Ana hasta que respondas",
+    },
     rules: [
       {
         lead: "Los precios salen de tu catálogo real.",
@@ -315,35 +388,34 @@ export const es: Dictionary = {
       },
       {
         lead: "Cuando no sabe, te lo pasa y se calla.",
-        rest: "Te avisa por Telegram y no vuelve a ese chat hasta que tú hayas contestado.",
+        rest: "Te manda una notificación y no vuelve a ese chat hasta que tú hayas contestado.",
       },
       {
         lead: "Dice que es virtual.",
-        rest: "Una vez por conversación, porque California lo exige — y porque tus clientes merecen saberlo.",
+        rest: "Una vez por conversación, porque California lo exige, y porque tus clientes merecen saberlo.",
       },
       {
-        lead: "Nada le llega a un cliente sin tu dedo.",
-        rest: "Las reseñas y los mensajes de regreso se redactan para ti. Tú los envías.",
+        lead: "Las reseñas y los mensajes de regreso esperan tu dedo.",
+        rest: "Los redacta. Tú los envías, desde tu teléfono.",
       },
       {
         lead: "Se apaga con un toque.",
         rest: "Tu bandeja vuelve a ser tuya en el momento que quieras.",
       },
     ],
-    proof: [
-      { value: "4 seg", label: "de respuesta promedio, de día o de noche" },
-      { value: "0", label: "mensajes enviados sin tu dedo" },
-      { value: "4", label: "temas que te pasa directo, sin contestar nunca por su cuenta" },
-    ],
-    demo: {
-      clientHeader: "WhatsApp · Ana R.",
-      ask: "Hacen microblading? Cuánto sale?",
-      reply: "Déjame confirmarlo con Yaz y te digo en un momento.",
-      ownerHeader: "Telegram · tú",
-      handoffTitle: "Te lo pasó a ti",
-      handoffBody:
-        "Ana preguntó por microblading. No está en tu lista de servicios, así que no le di ningún precio.",
-      muted: "En silencio en el chat de Ana hasta que respondas",
+  },
+
+  facts: {
+    eyebrow: "En números",
+    title: "Números que suman.",
+    results: {
+      label: "En los estudios que ya lo usan",
+      items: [
+        { value: "15hrs", label: "ahorradas cada mes en tareas repetitivas" },
+        { value: "60%", label: "de las citas se agendan cuando cerraste o estás en una cita" },
+        { value: "30%", label: "de aumento en ingresos" },
+      ],
+      footnote: "Con base en los datos y comentarios de nuestros clientes actuales. Se actualiza conforme se suman más estudios.",
     },
   },
 
@@ -354,25 +426,29 @@ export const es: Dictionary = {
       {
         name: "Front Desk",
         price: "desde $149",
-        note: "El precio depende de cuántas bandejas de entrada llevas — no de la plataforma.",
+        note: "Contesta, agenda y cobra el depósito. El precio depende de cuántas bandejas llevas.",
         featured: false,
+        roles: ["desk"],
       },
       {
         name: "Assistant",
         price: "$99",
         note: "El que trabaja para ti en vez de para tus clientes.",
         featured: false,
+        roles: ["assistant"],
       },
       {
         name: "Los dos",
         price: "$199",
         note: "Tu recepción y tu asistente, contratados juntos.",
         featured: true,
+        roles: ["desk", "assistant"],
       },
     ],
     perMonth: "/mes",
+    cta: "Únete a la lista",
     closer:
-      "A $150 la cita, el Front Desk se paga solo la primera vez que atrapa una que se te habría escapado. Y un cliente que conservas no es una cita — son todas las visitas que iba a hacer este año.",
+      "A $150 la cita, el Front Desk se paga solo la primera vez que atrapa una que se te habría escapado. Y un cliente que conservas no es una cita: son todas las visitas que iba a hacer este año.",
     fine: "Mes a mes. Cancelas con un mensaje.",
   },
 
@@ -386,20 +462,24 @@ export const es: Dictionary = {
         a: "No. Runvo trabaja encima de Square, y pronto de más plataformas. Lo que agenda cae en el calendario que ya usas, y lo que agendes por tu cuenta aparece cuando le preguntas cómo viene tu día.",
       },
       {
+        q: "¿Qué bandejas contesta?",
+        a: "WhatsApp, hoy. Las demás bandejas todavía no están activas, y esta página lo va a decir el día que una lo esté.",
+      },
+      {
+        q: "¿Cómo funcionan los depósitos?",
+        a: "Cada cita lleva su propio link de pago de Square: tarjeta, Apple Pay o Google Pay. Te llega un mensaje por Telegram cuando se paga y queda anotado en la cita. Si un día antes sigue sin pagarse, también te enteras.",
+      },
+      {
         q: "¿Qué pasa cuando no sabe algo?",
         a: "Se detiene, le dice al cliente que lo va a confirmar contigo y te avisa por Telegram. No vuelve a esa conversación hasta que tú respondas. Los mensajes médicos, de reembolsos, quejas o legales nunca pasan por la IA: te llegan directo.",
       },
       {
-        q: "¿En qué idiomas habla?",
-        a: "Español e inglés, en el que escriba cada cliente. Si alguien cambia de idioma a mitad de la conversación, lo sigue.",
-      },
-      {
         q: "¿Mis clientes van a saber que hablan con un asistente?",
-        a: "Sí. Lo dice una vez por conversación. Es la ley en California, y también es como se cuida su confianza.",
+        a: "Sí. Lo dice una vez por conversación, en tu nota de voz grabada o por escrito. Es la ley en California, y también es como se cuida su confianza.",
       },
       {
         q: "¿Qué hace el Assistant que no haga el Front Desk?",
-        a: "El Front Desk habla con tus clientes. El Assistant habla contigo: agenda a alguien desde un mensaje, te dice cómo viene el día y te escribe primero — al cierre por las reseñas, los lunes por quienes dejaron de venir. Todo lo que redacta, lo envías tú.",
+        a: "El Front Desk habla con tus clientes. El Assistant habla contigo: agenda a alguien desde un mensaje, te dice cómo viene el día y te escribe primero, al cierre por las reseñas y los lunes por quienes dejaron de venir. Todo lo que redacta, lo envías tú.",
       },
       {
         q: "¿Cuánto tarda la instalación y hay contrato?",

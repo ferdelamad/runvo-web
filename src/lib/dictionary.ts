@@ -11,13 +11,12 @@ export type ChatSide = "in" | "out";
 
 export type ChatMessage = {
   side: ChatSide;
+  /** For a voice note, what it says — shown as the caption under the waveform. */
   text: string;
-};
-
-export type LifecycleStage = {
-  label: string;
-  /** The single stage the owner still does themselves. */
-  isYou?: boolean;
+  /** Makes this a voice note of that length, e.g. "0:14". */
+  voice?: string;
+  /** A payment link the message carries, drawn as WhatsApp's link preview. */
+  link?: { title: string; url: string };
 };
 
 /** A button attached to a message in the owner's Telegram thread. */
@@ -32,23 +31,27 @@ export type NudgeButton = {
 };
 
 /**
- * One message in a nudge run — the assistant opening a conversation, listing,
- * drafting, and handing the send back. `{link}` in `body` marks where the
+ * One message in the owner's Telegram thread. Most come from the Assistant;
+ * `from: "owner"` is the owner texting it. `{link}` in `body` marks where the
  * shortened review or booking URL sits.
  */
 export type NudgeStep = {
+  from?: "owner";
   title?: string;
   body: string;
   list?: string[];
   buttons?: NudgeButton[];
 };
 
+/** Which character wears the role: the clay dot, the sage square, the butter drop. */
+export type RoleKey = "desk" | "assistant" | "marketer";
+
 export type Role = {
+  key: RoleKey;
   name: string;
   price: string | null;
   status: "available" | "soon";
   body: string;
-  cta: string;
 };
 
 /** A client-side WhatsApp thread, answered by the Front Desk. */
@@ -61,16 +64,16 @@ export type ClientChat = {
 
 export type SceneDemo =
   | ({ kind: "client-chat" } & ClientChat)
-  /** The owner's own thread. `out` is the owner texting in. */
-  | { kind: "owner-chat"; thread: ChatMessage[] }
-  /** The assistant opens the conversation; the owner taps through. */
+  /** The owner's Telegram thread with the Assistant. */
   | { kind: "nudge"; header: string; link: string; steps: NudgeStep[] }
   | { kind: "soon" };
 
-/** One outcome card in the "what it does" rail, carrying its own live demo. */
+/** One job in the "give each role a job" switcher, with the demo it plays. */
 export type Scene = {
-  /** Index into `roles.items` — the card wears that role's name and price. */
+  /** Index into `roles.items`. */
   role: number;
+  /** The short label on its chip. */
+  chip: string;
   title: string;
   body: string;
   demo: SceneDemo;
@@ -96,24 +99,39 @@ export type Dictionary = {
   navLinks: { href: string; label: string }[];
   hero: {
     badge: string;
-    /** Two lines so the display face can break where the copy wants it to. */
-    titleLines: [string, string];
+    /** "Meet your" · the Front Desk's face · "front desk." */
+    titleLead: string;
+    titleRest: string;
     lede: string;
     ctaPrimary: string;
     ctaSecondary: string;
     proofPoints: string[];
   };
+  /** The hero's phone: one booking, start to paid deposit. */
   frontDesk: ClientChat & {
-    badge: string;
-    bookedTitle: string;
-    bookedDetail: string;
+    /** The header status while the client is still typing. */
+    typing: string;
+    /** Shown while it waits for the client to finish a burst of messages. */
+    waiting: string;
+    /** Under the voice note: whose voice it is. */
+    voiceLabel: string;
+    paidTitle: string;
+    paidDetail: string;
+    /** Label over the Square calendar beside the phone. */
+    calendarHeader: string;
+    /** What the owner sees on Telegram: the booking, then the paid deposit. */
+    notices: {
+      header: string;
+      time: string;
+      booked: { title: string; body: string };
+      paid: { title: string; body: string };
+    };
     footnote: string;
   };
   problem: {
     eyebrow: string;
-    title: string;
-    body: [string, string];
-    punchline: string;
+    /** One sentence, lit word by word as it scrolls; `accent` is the clay part. */
+    statement: { plain: string; accent: string; rest: string };
     bars: {
       slow: { label: string; value: string; from: string; to: string };
       fast: { label: string; value: string; from: string; to: string };
@@ -121,23 +139,47 @@ export type Dictionary = {
     /** The money argument, made where the 9pm → 7am story already lands. */
     roi: { line: string; sum: string };
   };
-  stats: {
+  features: {
     eyebrow: string;
     title: string;
     lede: string;
-    /**
-     * `plus` renders the raised + that marks a figure as a floor rather than a
-     * measurement — the same job the footnote does, carried typographically.
-     */
-    items: { value: string; plus: boolean; label: string }[];
-    footnote: string;
-  };
-  lifecycle: {
-    eyebrow: string;
-    title: string;
-    stages: LifecycleStage[];
-    youLabel: string;
-    closer: { yours: string; runvo: string };
+    /** A client who came from an ad, answered with that ad's offer. */
+    campaign: { title: string; body: string; tag: string; ask: string; reply: string };
+    /** A client's question answered with one of the owner's recorded voice notes. */
+    voice: {
+      title: string;
+      body: string;
+      ask: string;
+      from: string;
+      duration: string;
+      caption: string;
+    };
+    deposit: {
+      title: string;
+      body: string;
+      message: string;
+      linkTitle: string;
+      url: string;
+      pending: string;
+      paid: string;
+      notice: string;
+    };
+    language: {
+      title: string;
+      body: string;
+      /** Accessible name for the toggle. */
+      label: string;
+      options: [string, string];
+      threads: [{ ask: string; reply: string }, { ask: string; reply: string }];
+    };
+    returning: { title: string; body: string; tag: string; ask: string; reply: string };
+    square: {
+      title: string;
+      body: string;
+      day: string;
+      newLabel: string;
+      slots: { time: string; label: string; isNew?: boolean }[];
+    };
   };
   roles: {
     eyebrow: string;
@@ -145,21 +187,18 @@ export type Dictionary = {
     lede: string;
     items: Role[];
     badges: { available: string; soon: string };
-    integrations: string;
     scenes: Scene[];
-    /** Accessible names for the rail and its arrows. */
-    railLabel: string;
-    prev: string;
-    next: string;
+    tablistLabel: string;
+    integrations: string;
+    soonNote: string;
   };
   trust: {
     eyebrow: string;
     title: string;
     body: string;
-    /** Facts about the product, each with a bold lead and the rest of the line. */
-    rules: { lead: string; rest: string }[];
-    /** No asterisk needed — these are properties of the product, not outcomes. */
-    proof: { value: string; label: string }[];
+    /** The before/after switch over the demo. */
+    toggle: { label: string; guess: string; runvo: string };
+    guess: { header: string; ask: string; reply: string; verdict: string };
     demo: {
       clientHeader: string;
       ask: string;
@@ -169,12 +208,26 @@ export type Dictionary = {
       handoffBody: string;
       muted: string;
     };
+    /** Facts about the product, each with a bold lead and the rest of the line. */
+    rules: { lead: string; rest: string }[];
+  };
+  /** Properties of the product, not customer outcomes — nothing to footnote. */
+  facts: {
+    eyebrow: string;
+    title: string;
+    /** Outcomes from studios using it; each label carries the footnote's asterisk. */
+    results: {
+      label: string;
+      items: { value: string; label: string }[];
+      footnote: string;
+    };
   };
   pricing: {
     eyebrow: string;
     title: string;
-    tiers: { name: string; price: string; note: string; featured: boolean }[];
+    tiers: { name: string; price: string; note: string; featured: boolean; roles: RoleKey[] }[];
     perMonth: string;
+    cta: string;
     closer: string;
     fine: string;
   };

@@ -6,18 +6,18 @@ type Variant = "primary" | "outline" | "ink";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center rounded-full font-bold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]";
+  "inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]";
 
 const variants: Record<Variant, string> = {
   primary: "bg-clay-500 text-clay-50 hover:bg-clay-600",
   outline:
-    "border-[1.5px] border-cream-500 text-ink-950 hover:border-clay-700 hover:bg-cream-300",
+    "border border-cream-500 bg-white/60 text-ink-950 hover:border-ink-700 hover:bg-white",
   /** For the clay closer, where the primary clay would vanish. */
-  ink: "bg-ink-900 text-cream-50 hover:bg-ink-800",
+  ink: "bg-ink-950 text-cream-50 hover:bg-ink-800",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-[22px] py-[11px] text-[15px]",
+  sm: "px-[18px] py-[9px] text-[14.5px]",
   md: "px-6 py-3 text-[15.5px]",
   lg: "px-[30px] py-4 text-[17px]",
 };

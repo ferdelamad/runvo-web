@@ -7,7 +7,7 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
   const other = locales.find((locale) => locale !== dict.locale) ?? dict.locale;
 
   return (
-    <footer className="border-cream-400 border-t">
+    <footer className="mt-6">
       <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-6 gap-y-5 px-5 pt-10 pb-14 sm:px-8">
         <Wordmark size="sm" />
 

@@ -52,8 +52,8 @@ export function SectionHeading({
       <WordReveal
         text={title}
         className={cn(
-          "font-display mt-0 text-[34px] leading-[1.05] tracking-[-0.02em] text-balance sm:text-[44px]",
-          size === "lg" ? "lg:text-[60px]" : "lg:text-[56px]",
+          "mt-0 text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-[46px]",
+          size === "lg" ? "lg:text-[64px]" : "lg:text-[58px]",
           lede ? "mb-5" : "mb-0",
           centered ? "mx-auto max-w-[16em]" : "max-w-[15em]",
           t.title,
@@ -66,7 +66,7 @@ export function SectionHeading({
           as="p"
           delay={70}
           className={cn(
-            "mt-0 mb-0 max-w-[34em] text-[17px] leading-[1.5] text-pretty sm:text-[19px]",
+            "mt-0 mb-0 max-w-[34em] text-[16.5px] leading-[1.5] text-pretty sm:text-[19px]",
             centered && "mx-auto",
             t.lede,
             ledeClassName,

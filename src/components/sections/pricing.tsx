@@ -29,7 +29,7 @@ export function Pricing({ dict }: { dict: Dictionary }) {
               <span className={cn("text-[15px] font-medium", tier.featured ? "text-cream-300" : "text-ink-700")}>
                 {tier.name}
               </span>
-              <span className="flex -space-x-1.5">
+              <span className="flex gap-1.5">
                 {tier.roles.map((role) => (
                   <Mascot key={role} role={role} size={36} />
                 ))}

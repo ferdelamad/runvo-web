@@ -47,7 +47,8 @@ export const en: Dictionary = {
     badge: "Live on WhatsApp · onboarding the first studios",
     titleLead: "Meet your",
     titleRest: "front desk.",
-    lede: "Runvo answers your messages in Spanish or English, books into your booking app and takes the deposit, while your hands stay on your client.",
+    ledeLead: "Runvo staffs businesses of one.",
+    lede: "It answers your messages in Spanish or English, books into your booking app and takes the deposit, while your hands stay on your client.",
     ctaPrimary: "Join the waitlist",
     ctaSecondary: "See it work",
     proofPoints: ["Works day and night", "Spanish and English", "Set up in a week"],
@@ -96,7 +97,7 @@ export const en: Dictionary = {
     statement: {
       plain:
         "Every business big enough to afford a receptionist has one. Yours is a phone on silent in a drawer, so the client who texts at 9pm books whoever answers first. Runvo",
-      accent: " answers in seconds, in their language, with your real prices and openings,",
+      accent: " answers in seconds, speaks their language and knows your real prices and openings,",
       rest: " then books the appointment and collects the deposit.",
     },
     bars: {
@@ -122,7 +123,7 @@ export const en: Dictionary = {
   features: {
     eyebrow: "How it works",
     title: "Everything you’d want at the front desk.",
-    lede: "It books the way you would, because it reads your prices, your hours and your calendar. Not a script.",
+    lede: "It books the way you would, because it reads your prices, your hours and your booking app. Not a script.",
     campaign: {
       title: "Knows your campaigns.",
       body: "Running an ad or a promotion? Clients who come from it get a conversation built around that offer: your price, your dates and your words, from the first message to the booking.",
@@ -165,8 +166,8 @@ export const en: Dictionary = {
       ],
     },
     returning: {
-      title: "Knows who’s been before.",
-      body: "A regular isn’t greeted like a stranger, and a chat already under way isn’t started over.",
+      title: "Remembers every client.",
+      body: "A regular client isn’t greeted like a stranger, and a chat already under way isn’t started over.",
       tag: "Returning client · 6 visits",
       ask: "hi! can I come in next week?",
       reply: "Hi Marisol! Of course. Your usual brow lamination? Tuesday I have 11:00 AM or 3:00 PM.",

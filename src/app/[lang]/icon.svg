@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 4 108 108">
+  <!-- Gota, the Front Desk, at rest: same drawing as components/ui/mascot.tsx -->
+  <path d="M60 16C88 16 104 38 106 64C108 92 96 104 60 104C24 104 12 92 14 64C16 38 32 16 60 16Z" fill="#c67139" stroke="#8c491a" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="44.5" y="47" width="9" height="18" rx="4.5" fill="#201e1d"/>
+  <rect x="66.5" y="47" width="9" height="18" rx="4.5" fill="#201e1d"/>
+  <path d="M56.5 76Q60 78.6 63.5 76" fill="none" stroke="#201e1d" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+</svg>

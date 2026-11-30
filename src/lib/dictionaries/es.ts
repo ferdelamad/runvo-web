@@ -172,7 +172,7 @@ export const es: Dictionary = {
       ],
     },
     returning: {
-      title: "Recuerda a quien ya vino.",
+      title: "Recuerda a cada cliente.",
       body: "A quien ya es de casa no la saluda como a una desconocida, y un chat que ya va a la mitad no empieza de cero.",
       tag: "Ya vino antes · 6 visitas",
       ask: "hola! puedo ir la próxima semana?",

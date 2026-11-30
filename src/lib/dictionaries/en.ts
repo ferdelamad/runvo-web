@@ -165,7 +165,7 @@ export const en: Dictionary = {
       ],
     },
     returning: {
-      title: "Remembers your regulars.",
+      title: "Remembers every client.",
       body: "A regular isn’t greeted like a stranger, and a chat already under way isn’t started over.",
       tag: "Returning client · 6 visits",
       ask: "hi! can I come in next week?",

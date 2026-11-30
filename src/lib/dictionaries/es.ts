@@ -51,7 +51,7 @@ export const es: Dictionary = {
   ],
 
   hero: {
-    badge: "Ya en WhatsApp · dando de alta a los primeros estudios",
+    badge: "Dando de alta a nuestros primeros clientes",
     titleLead: "Conoce a tu",
     titleRest: "front desk.",
     ledeLead: "Runvo pone el personal en negocios de una persona.",

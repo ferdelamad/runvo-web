@@ -47,7 +47,8 @@ export const en: Dictionary = {
     badge: "Live on WhatsApp · onboarding the first studios",
     titleLead: "Meet your",
     titleRest: "front desk.",
-    lede: "Runvo answers your messages in Spanish or English, books into your booking app and takes the deposit, while your hands stay on your client.",
+    ledeLead: "Runvo staffs businesses of one.",
+    lede: "It answers your messages in Spanish or English, books into your booking app and takes the deposit, while your hands stay on your client.",
     ctaPrimary: "Join the waitlist",
     ctaSecondary: "See it work",
     proofPoints: ["Works day and night", "Spanish and English", "Set up in a week"],
@@ -96,7 +97,7 @@ export const en: Dictionary = {
     statement: {
       plain:
         "Every business big enough to afford a receptionist has one. Yours is a phone on silent in a drawer, so the client who texts at 9pm books whoever answers first. Runvo",
-      accent: " answers in seconds, in their language, with your real prices and openings,",
+      accent: " answers in seconds, speaks their language and knows your real prices and openings,",
       rest: " then books the appointment and collects the deposit.",
     },
     bars: {
@@ -166,7 +167,7 @@ export const en: Dictionary = {
     },
     returning: {
       title: "Remembers every client.",
-      body: "A regular isn’t greeted like a stranger, and a chat already under way isn’t started over.",
+      body: "A regular client isn’t greeted like a stranger, and a chat already under way isn’t started over.",
       tag: "Returning client · 6 visits",
       ask: "hi! can I come in next week?",
       reply: "Hi Marisol! Of course. Your usual brow lamination? Tuesday I have 11:00 AM or 3:00 PM.",

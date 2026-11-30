@@ -37,7 +37,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
           delay={80}
           className="text-ink-700 mx-auto mt-4 mb-5 max-w-[34em] text-[16.5px] leading-[1.45] text-pretty sm:mt-6 sm:mb-8 sm:text-[20px]"
         >
-          {hero.lede}
+          <strong className="text-clay-600 font-semibold">{hero.ledeLead}</strong> {hero.lede}
         </Reveal>
 
         <Reveal delay={140} className="flex flex-wrap justify-center gap-2.5 sm:gap-3">

@@ -19,7 +19,7 @@ export const es: Dictionary = {
   locale: "es",
 
   meta: {
-    tagline: "Runvo pone el personal en negocios de una sola persona.",
+    tagline: "Runvo pone el personal en negocios de una persona.",
     description:
       "La recepción y el asistente que nunca pudiste contratar. Runvo contesta tu WhatsApp en español o inglés, agenda en Square, cobra el depósito y te pasa el resto.",
     keywords: [
@@ -54,7 +54,8 @@ export const es: Dictionary = {
     badge: "Ya en WhatsApp · dando de alta a los primeros estudios",
     titleLead: "Conoce a tu",
     titleRest: "front desk.",
-    lede: "Runvo contesta tus mensajes en español o inglés, agenda en tu app de citas y cobra el depósito, mientras tus manos siguen en tu cita.",
+    ledeLead: "Runvo pone el personal en negocios de una persona.",
+    lede: "Contesta tus mensajes en español o inglés, agenda en tu app de citas y cobra el depósito, mientras tus manos siguen en tu cita.",
     ctaPrimary: "Únete a la lista",
     ctaSecondary: "Míralo trabajar",
     proofPoints: ["Trabaja de día y de noche", "Español e inglés", "Listo en una semana"],
@@ -103,7 +104,7 @@ export const es: Dictionary = {
     statement: {
       plain:
         "Todo negocio que puede pagar una recepción tiene una. La tuya es un teléfono en silencio dentro de un cajón, y quien te escribe a las 9 pm agenda con quien conteste primero. Runvo",
-      accent: " contesta en segundos, en su idioma, con tus precios y tus horas reales,",
+      accent: " contesta en segundos, habla su idioma y conoce tus precios y tus horas reales,",
       rest: " y luego agenda la cita y cobra el depósito.",
     },
     bars: {
@@ -173,7 +174,7 @@ export const es: Dictionary = {
     },
     returning: {
       title: "Recuerda a cada cliente.",
-      body: "A quien ya es de casa no la saluda como a una desconocida, y un chat que ya va a la mitad no empieza de cero.",
+      body: "Quien ya es cliente frecuente no recibe un saludo de desconocido, y un chat que ya va a la mitad no empieza de cero.",
       tag: "Ya vino antes · 6 visitas",
       ask: "hola! puedo ir la próxima semana?",
       reply: "¡Hola Marisol! Claro. ¿Tu brow lamination de siempre? El martes tengo 11:00 am o 3:00 pm.",
@@ -504,7 +505,7 @@ export const es: Dictionary = {
   },
 
   footer: {
-    legal: "Runvo · California · El equipo de los negocios de una sola persona.",
+    legal: "Runvo · California · El equipo de los negocios de una persona.",
     otherLanguage: "Read in English",
   },
 };

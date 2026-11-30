@@ -102,6 +102,8 @@ export type Dictionary = {
     /** "Meet your" · the Front Desk's face · "front desk." */
     titleLead: string;
     titleRest: string;
+    /** The brand line, in clay, that opens the lede. */
+    ledeLead: string;
     lede: string;
     ctaPrimary: string;
     ctaSecondary: string;

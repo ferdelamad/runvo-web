@@ -23,8 +23,8 @@ export function Features({ dict }: { dict: Dictionary }) {
   const cards: { title: string; body: string; demo: ReactNode }[] = [
     { ...features.voice, demo: <VoiceDemo copy={features.voice} /> },
     { ...features.returning, demo: <ReturningDemo copy={features.returning} /> },
-    { ...features.deposit, demo: <DepositDemo copy={features.deposit} /> },
     { ...features.campaign, demo: <CampaignDemo copy={features.campaign} /> },
+    { ...features.deposit, demo: <DepositDemo copy={features.deposit} /> },
     { ...features.square, demo: <SquareDemo copy={features.square} /> },
     { ...features.language, demo: <LanguageDemo copy={features.language} /> },
   ];

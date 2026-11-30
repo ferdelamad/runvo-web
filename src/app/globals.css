@@ -50,8 +50,6 @@
 
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-display: var(--font-geist), system-ui, sans-serif;
-  /* The wordmark alone keeps the logo's face. */
-  --font-logo: var(--font-caprasimo), system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out-snap: cubic-bezier(0.2, 0.8, 0.2, 1);

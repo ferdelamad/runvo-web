@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { getDictionary } from "@/lib/dictionary";
@@ -10,14 +10,6 @@ import "../globals.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
-  display: "swap",
-});
-
-/** Only the wordmark uses it, so it is the logo rather than a type choice. */
-const caprasimo = Caprasimo({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-caprasimo",
   display: "swap",
 });
 
@@ -82,7 +74,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={`${geist.variable} ${caprasimo.variable} antialiased`}>
+    <html lang={lang} className={`${geist.variable} antialiased`}>
       <head>
         {/*
           Scroll reveals, chat playback and Motion elements all hide their

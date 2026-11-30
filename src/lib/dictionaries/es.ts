@@ -129,7 +129,7 @@ export const es: Dictionary = {
   features: {
     eyebrow: "Cómo funciona",
     title: "Todo lo que pedirías a tu recepción.",
-    lede: "Agenda como tú lo harías, porque lee tus precios, tus horarios y tu calendario. No un guion.",
+    lede: "Agenda como tú lo harías, porque lee tus precios, tus horarios y tu app de citas. No un guion.",
     campaign: {
       title: "Conoce tus campañas.",
       body: "¿Tienes un anuncio o una promoción? Quien llega por ahí recibe una conversación hecha alrededor de esa oferta: tu precio, tus fechas y tus palabras, del primer mensaje hasta la cita.",

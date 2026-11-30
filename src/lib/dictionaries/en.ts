@@ -122,7 +122,7 @@ export const en: Dictionary = {
   features: {
     eyebrow: "How it works",
     title: "Everything you’d want at the front desk.",
-    lede: "It books the way you would, because it reads your prices, your hours and your calendar. Not a script.",
+    lede: "It books the way you would, because it reads your prices, your hours and your booking app. Not a script.",
     campaign: {
       title: "Knows your campaigns.",
       body: "Running an ad or a promotion? Clients who come from it get a conversation built around that offer: your price, your dates and your words, from the first message to the booking.",
